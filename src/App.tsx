@@ -1,121 +1,53 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { DataTable } from "./components/DataTable";
+import { ListaEstudiantes } from "./components/ListaEstudiantes";
+import type { Estudiante } from "./domain/types";
+import { calcularDiasRestantes, formatearFecha, calcularFechaEntrega } from "./utils/fechas";
+
+const estudiantes: Estudiante[] = [
+  { id: "USR-001", nombre: "Ana García",  email: "ana@uni.es",  nota: 9.2 },
+  { id: "USR-002", nombre: "Luis Martín", email: "luis@uni.es", nota: 7.5 },
+  { id: "USR-003", nombre: "María López", email: "maria@uni.es", nota: 8.8 },
+];
+
+// Fecha de entrega del proyecto — usa date-fns
+const fechaEntrega = calcularFechaEntrega(new Date(), 30);
+const diasRestantes = calcularDiasRestantes(fechaEntrega);
+const fechaFormateada = formatearFecha(fechaEntrega);
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div style={{ padding: "24px", fontFamily: "sans-serif", maxWidth: "900px" }}>
+      <h1>Sistema Universitario</h1>
 
-      <div className="ticks"></div>
+      {/* Información de fechas con date-fns */}
+      <div style={{
+        padding: "12px",
+        backgroundColor: "#f0f4ff",
+        borderRadius: "8px",
+        marginBottom: "24px"
+      }}>
+        <p>Fecha de entrega: <strong>{fechaFormateada}</strong></p>
+        <p>Días restantes: <strong>{diasRestantes}</strong></p>
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* DataTable genérico con Estudiante */}
+      <h2>Tabla de Estudiantes</h2>
+      <DataTable
+        datos={estudiantes}
+        columnas={[
+          { titulo: "ID",     clave: "id"     },
+          { titulo: "Nombre", clave: "nombre" },
+          { titulo: "Email",  clave: "email"  },
+          { titulo: "Nota",   clave: "nota"   },
+        ]}
+      />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {/* Lista de tarjetas del Paso 16 */}
+      <div style={{ marginTop: "32px" }}>
+        <ListaEstudiantes />
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
